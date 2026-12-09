@@ -40,7 +40,7 @@ jobs:
 
   image:
     needs: check
-    uses: codemowers/workflows/.github/workflows/oci-image.yaml@v2.1.0
+    uses: codemowers/workflows/.github/workflows/oci-image.yaml@v2.3.0
     permissions:
       contents: read
       packages: write
@@ -53,10 +53,16 @@ jobs:
 
   chart:
     needs: image
-    uses: codemowers/workflows/.github/workflows/helm-chart.yaml@v2.1.0
+    uses: codemowers/workflows/.github/workflows/helm-chart.yaml@v2.3.0
     permissions:
       contents: read
       packages: write
     with:
       images: checkers
       registry-key: imageRepository
+
+  release:
+    needs: chart
+    uses: codemowers/workflows/.github/workflows/release.yaml@v2.3.0
+    permissions:
+      contents: write
